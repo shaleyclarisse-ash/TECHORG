@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Organization Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="portal-form admin-portal">
+            <div class="portal-header">Admin Portal</div>
+            <form>
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" placeholder="Enter Admin Username">
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter Admin Password">
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Login">
+                </div>
+                <div class="switch-links">
+                    <a href="#" onclick="switchToStudent()">Switch to Student Portal</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="portal-form student-portal">
+            <div class="portal-header">Student Portal</div>
+            <form>
+                <div class="form-group">
+                    <label for="student-id">Student ID</label>
+                    <input type="text" id="student-id" placeholder="Enter Student ID">
+                </div>
+                <div class="form-group">
+                    <label for="student-password">Password</label>
+                    <input type="password" id="student-password" placeholder="Enter Student Password">
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Login">
+                </div>
+                <div class="switch-links">
+                    <a href="#" onclick="switchToAdmin()">Switch to Admin Portal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchToAdmin() {
+            document.querySelector('.student-portal').style.display = 'none';
+            document.querySelector('.admin-portal').style.display = 'block';
+        }
+
+        function switchToStudent() {
+            document.querySelector('.admin-portal').style.display = 'none';
+            document.querySelector('.student-portal').style.display = 'block';
+        }
+
+        // Initially show only student portal
+        document.querySelector('.admin-portal').style.display = 'none';
+
+        // Handle form submissions
+        document.querySelector('.admin-portal form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate login (in a real app, validate credentials)
+            window.location.href = 'home.html';
+        });
+
+        document.querySelector('.student-portal form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate login (in a real app, validate credentials)
+            window.location.href = 'home.html';
+        });
+    </script>
+
+</body>
+</html>
